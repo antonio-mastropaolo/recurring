@@ -4,7 +4,7 @@ import Foundation
 import UserNotifications
 import os
 
-let log = Logger(subsystem: "com.amastro.Recurring.v3", category: "app")
+let log = Logger(subsystem: "com.amastro.Recurring", category: "app")
 
 // MARK: - Vault & Sync Models (Non-secret projections read from ~/.recurring/*.json)
 
@@ -751,7 +751,7 @@ final class Store: ObservableObject {
         }
     }
 
-    private let ioQueue = DispatchQueue(label: "com.amastro.Recurring.v3.io", qos: .userInitiated)
+    private let ioQueue = DispatchQueue(label: "com.amastro.Recurring.io", qos: .userInitiated)
     private var dirFD: Int32 = -1
     private var dirSource: DispatchSourceFileSystemObject?
     nonisolated(unsafe) private var debounceWork: DispatchWorkItem?

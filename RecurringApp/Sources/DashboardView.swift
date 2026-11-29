@@ -2,7 +2,7 @@ import AppKit
 import Charts
 import SwiftUI
 
-/// Unified Sentinel "Observatory" command center for Recurring v3:
+/// Unified Sentinel "Observatory" command center for Recurring:
 ///   01 · Ledger  |  02 · API Vault  |  03 · Invoice Sync  |  04 · Reimburse
 struct DashboardView: View {
     @EnvironmentObject var store: Store

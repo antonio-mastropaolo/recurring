@@ -1,17 +1,25 @@
 #!/bin/bash
-# Build Recurring v3, install the single canonical bundle to ~/Applications,
+# Build Recurring, install the single canonical bundle to ~/Applications,
 # link the `recurring` CLI, register login + syncd LaunchAgents, purge stale
-# v1/v2 bundles + LaunchServices ghosts, and (re)launch.
+# versioned bundles + LaunchServices ghosts, and (re)launch.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP_NAME="Recurring v3"
+APP_NAME="Recurring"
 DEST="$HOME/Applications/$APP_NAME.app"
 LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
-AGENT="$HOME/Library/LaunchAgents/com.amastro.recurring.v3.plist"
-SYNC_AGENT="$HOME/Library/LaunchAgents/com.amastro.recurring.v3.syncd.plist"
+AGENT="$HOME/Library/LaunchAgents/com.amastro.recurring.plist"
+SYNC_AGENT="$HOME/Library/LaunchAgents/com.amastro.recurring.syncd.plist"
 PY="/opt/homebrew/bin/python3"
 [ -x "$PY" ] || PY="$(command -v python3)"
+
+# Guard: product name, executable and bundle id never carry a version (v1, v2, ...).
+guard_ids=$(awk -F': *' '/^ *PRODUCT_NAME:|^ *CFBundle(Name|DisplayName|Executable):/{print "N " $2} /^ *PRODUCT_BUNDLE_IDENTIFIER:/{print "I " $2}' project.yml)
+if printf '%s\n' "$APP_NAME" | grep -Eq '(^|[ ._-])[vV][0-9]+$' \
+   || printf '%s\n' "$guard_ids" | grep -E '^N ' | grep -Eq '(^|[ ._-])[vV][0-9]+$' \
+   || printf '%s\n' "$guard_ids" | grep -E '^I ' | grep -Eq '\.[vV][0-9]+$'; then
+  echo "refusing to build: app name or bundle id ends in a version" >&2; exit 1
+fi
 
 ./scripts/test.sh
 
@@ -43,19 +51,25 @@ if [ -f "$HOME/.recurring/sync_state.json" ]; then
 fi
 
 # Retire superseded versions: exact process name, exact bundle path, exact LaunchAgent.
-for old in "Recurring v1" "Recurring v2"; do
+for old in "Recurring v1" "Recurring v2" "Recurring v3"; do
   stop_all "$old"
   if [ -d "$HOME/Applications/$old.app" ]; then
     "$LSREG" -u "$HOME/Applications/$old.app" 2>/dev/null || true
     rm -rf "$HOME/Applications/$old.app"
   fi
 done
-for ver in v1 v2; do
+for ver in v1 v2 v3; do
   OLD_AGENT="$HOME/Library/LaunchAgents/com.amastro.recurring.$ver.plist"
   if [ -f "$OLD_AGENT" ]; then
     launchctl bootout "gui/$(id -u)/com.amastro.recurring.$ver" 2>/dev/null || true
     rm -f "$OLD_AGENT"
   fi
+done
+
+# Retire the versioned v3 LaunchAgents (new labels carry no version).
+for old_label in com.amastro.recurring.v3 com.amastro.recurring.v3.syncd; do
+  launchctl bootout "gui/$(id -u)/$old_label" 2>/dev/null || true
+  rm -f "$HOME/Library/LaunchAgents/$old_label.plist"
 done
 
 # Copy next to the destination first, then swap — a failed copy never leaves you with no app.
@@ -77,11 +91,11 @@ ln -sf "$PWD/cli/recurring" "$HOME/.local/bin/recurring"
 mkdir -p "$HOME/.recurring"
 chmod 700 "$HOME/.recurring"
 
-# 1. Login LaunchAgent for Recurring v3.app
+# 1. Login LaunchAgent for Recurring.app
 mkdir -p "$(dirname "$AGENT")"
 tmp_agent=$(mktemp)
 plutil -create xml1 "$tmp_agent"
-plutil -insert Label -string "com.amastro.recurring.v3" "$tmp_agent"
+plutil -insert Label -string "com.amastro.recurring" "$tmp_agent"
 plutil -insert ProgramArguments -array "$tmp_agent"
 plutil -insert ProgramArguments -string /usr/bin/open -append "$tmp_agent"
 plutil -insert ProgramArguments -string -a -append "$tmp_agent"
@@ -94,7 +108,7 @@ chmod 644 "$AGENT"
 # 2. Persistent Invoice Sync Daemon LaunchAgent (IMAP IDLE push + 20s Gmail delta + hourly sweep)
 tmp_sync=$(mktemp)
 plutil -create xml1 "$tmp_sync"
-plutil -insert Label -string "com.amastro.recurring.v3.syncd" "$tmp_sync"
+plutil -insert Label -string "com.amastro.recurring.syncd" "$tmp_sync"
 plutil -insert ProgramArguments -array "$tmp_sync"
 plutil -insert ProgramArguments -string "$PY" -append "$tmp_sync"
 plutil -insert ProgramArguments -string "$PWD/cli/recurring" -append "$tmp_sync"
@@ -112,13 +126,13 @@ plutil -lint -s "$tmp_sync"
 mv "$tmp_sync" "$SYNC_AGENT"
 chmod 644 "$SYNC_AGENT"
 
-launchctl bootout "gui/$(id -u)/com.amastro.recurring.v3.syncd" 2>/dev/null || true
+launchctl bootout "gui/$(id -u)/com.amastro.recurring.syncd" 2>/dev/null || true
 for _ in $(seq 1 15); do
-  launchctl print "gui/$(id -u)/com.amastro.recurring.v3.syncd" >/dev/null 2>&1 || break
+  launchctl print "gui/$(id -u)/com.amastro.recurring.syncd" >/dev/null 2>&1 || break
   sleep 0.2
 done
 launchctl bootstrap "gui/$(id -u)" "$SYNC_AGENT" 2>/dev/null || launchctl load -w "$SYNC_AGENT" 2>/dev/null || true
-launchctl kickstart -k "gui/$(id -u)/com.amastro.recurring.v3.syncd" 2>/dev/null || true
+launchctl kickstart -k "gui/$(id -u)/com.amastro.recurring.syncd" 2>/dev/null || true
 
 open "$DEST"
 echo "installed $DEST + syncd ($(git rev-parse --short HEAD 2>/dev/null || echo uncommitted))"

@@ -67,7 +67,7 @@ KEY_LEN = 32
 KEYRING_VERSION = 2
 SESSION_TTL_SECONDS = 12 * 3600
 STALE_DAYS = 90
-KEYCHAIN_SERVICE = "com.amastro.Recurring.v3.vault-session"
+KEYCHAIN_SERVICE = "com.amastro.Recurring.vault-session"
 KEYCHAIN_ACCOUNT = "session"
 
 PROVIDERS = (

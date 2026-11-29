@@ -25,17 +25,17 @@ targets:
         LSUIElement: true
         ThawInPlacePanel: true
         NSPrincipalClass: NSApplication
-        CFBundleName: Recurring v3
-        CFBundleDisplayName: Recurring v3
+        CFBundleName: Recurring
+        CFBundleDisplayName: Recurring
         CFBundleShortVersionString: "3.0"
         CFBundleVersion: "3"
         ATSApplicationFontsPath: Fonts
         LSMinimumSystemVersion: "14.0"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.amastro.Recurring.v3
+        PRODUCT_BUNDLE_IDENTIFIER: com.amastro.Recurring
         INFOPLIST_FILE: RecurringApp/Info.plist
-        PRODUCT_NAME: Recurring v3
+        PRODUCT_NAME: Recurring
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
       configs:
