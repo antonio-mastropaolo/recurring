@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/hero-banner.png" width="100%" alt="Recurring v3 — Observatory macOS Menu-Bar Command Center & Headless CLI" />
+  <img src="docs/assets/hero-banner.png" width="100%" alt="Recurring — Observatory macOS Menu-Bar Command Center & Headless CLI" />
 
   <br />
 
@@ -26,13 +26,13 @@
 
 ## At a Glance
 
-**Recurring v3** is a local-first macOS menu-bar command center and companion headless CLI built on the **Observatory** dark visual system (`#0A0B0D` machined graphite, `#FFB020` signal amber, `#3DD4A7` mint, `#38BDF8` sky, `#FF5C6C` coral, bundled `Space Grotesk` + `JetBrains Mono`). It unifies **amortized subscription analytics**, **real-time multi-mailbox invoice sync**, **Sentinel-compatible encrypted API key governance**, and **deterministic cloud receipt reimbursement packets** inside `~/.recurring/` (`0700`)—with **zero cloud intermediaries** and **byte-for-byte math parity** between SwiftUI and the terminal.
+**Recurring** is a local-first macOS menu-bar command center and companion headless CLI built on the **Observatory** dark visual system (`#0A0B0D` machined graphite, `#FFB020` signal amber, `#3DD4A7` mint, `#38BDF8` sky, `#FF5C6C` coral, bundled `Space Grotesk` + `JetBrains Mono`). It unifies **amortized subscription analytics**, **real-time multi-mailbox invoice sync**, **Sentinel-compatible encrypted API key governance**, and **deterministic cloud receipt reimbursement packets** inside `~/.recurring/` (`0700`)—with **zero cloud intermediaries** and **byte-for-byte math parity** between SwiftUI and the terminal.
 
-![Recurring v3 — Observatory Command Center](docs/screenshots/dashboard-overview.png)
+![Recurring — Observatory Command Center](docs/screenshots/dashboard-overview.png)
 
 ### Menu-Bar Popover & Core Tool Surfaces
 
-<img align="right" width="330" src="docs/screenshots/menubar-popover.png" alt="Recurring v3 Menu-Bar Popover" />
+<img align="right" width="330" src="docs/screenshots/menubar-popover.png" alt="Recurring Menu-Bar Popover" />
 
 - <img src="docs/icons/tool-ledger.svg" width="26" height="26" align="absmiddle" /> &nbsp;**`01 · Ledger & Insights`** — Models fixed subscriptions, metered usage bills, annual renewals, and upfront prepaid terms (`term_start → term_end` amortized across active days). Includes a 30-day cancel-by radar, overlap consolidation groups, settled-vs-scheduled monthly cash-flow bars, a 20-week daily charge heatmap, card/account attribution, post-cancel charge watch, and refund claim tracking.
 
@@ -50,7 +50,7 @@
 
 ## Tools & Supported Provider Ecosystem
 
-Recurring v3 bundles **33+ crisp vector provider marks**, secret-prefix detectors, live HTTPS health probes, multi-mailbox receipt parsers, and deterministic PDF compilers out of the box:
+Recurring bundles **33+ crisp vector provider marks**, secret-prefix detectors, live HTTPS health probes, multi-mailbox receipt parsers, and deterministic PDF compilers out of the box:
 
 ![Observatory Toolkit & Supported Provider Icons](docs/assets/tools-and-icons.png)
 
@@ -153,14 +153,14 @@ cd recurring
 # 1. Run the full regression suite (45 Python CLI/vault/sync/reimburse tests + Swift ModelTests)
 ./scripts/test.sh
 
-# 2. Build Release bundle, atomically install ~/Applications/Recurring v3.app,
+# 2. Build Release bundle, atomically install ~/Applications/Recurring.app,
 #    link ~/.local/bin/recurring, and bootstrap LaunchAgents
 ./install.sh
 ```
 
-`install.sh` performs an atomic bundle swap into `~/Applications/Recurring v3.app`, links `~/.local/bin/recurring`, purges stale LaunchServices ghosts, and registers two user LaunchAgents:
-1. `com.amastro.recurring.v3.plist` — launches the menu-bar app automatically at login.
-2. `com.amastro.recurring.v3.syncd.plist` — runs the persistent `IMAP IDLE` push + 20s Gmail delta + hourly invoice daemon (`~/.recurring/syncd.log`).
+`install.sh` performs an atomic bundle swap into `~/Applications/Recurring.app`, links `~/.local/bin/recurring`, purges stale LaunchServices ghosts, and registers two user LaunchAgents:
+1. `com.amastro.recurring.plist` — launches the menu-bar app automatically at login.
+2. `com.amastro.recurring.syncd.plist` — runs the persistent `IMAP IDLE` push + 20s Gmail delta + hourly invoice daemon (`~/.recurring/syncd.log`).
 
 ---
 
@@ -246,7 +246,7 @@ recurring reimburse status [--json]      # Print default cutoff, approval count 
 Render `@2x` PNG snapshots of every UI surface (`popover.png`, `dashboard.png`, `vault.png`, `sync.png`, `reimburse.png`, plus cropped card views) completely headlessly without opening a window:
 
 ```bash
-"$HOME/Applications/Recurring v3.app/Contents/MacOS/Recurring v3" \
+"$HOME/Applications/Recurring.app/Contents/MacOS/Recurring" \
   --snapshot ~/.recurring/snapshots \
   --ledger ~/.recurring/subscriptions.json
 ```

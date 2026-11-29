@@ -114,7 +114,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if dashboardWindow == nil {
             let host = NSHostingController(rootView: DashboardView().environmentObject(store))
             let w = NSWindow(contentViewController: host)
-            w.title = "Recurring v3"
+            w.title = "Recurring"
             w.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             w.titlebarAppearsTransparent = true
             w.appearance = NSAppearance(named: .darkAqua)
@@ -147,7 +147,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             "Next: \(store.displayName(for: $0.service)), \(Money.row($0.service))"
         } ?? ""
         let vaultNote = "Vault: \(store.vault.activeKeys.count) keys"
-        let tooltip = "Recurring v3 · \(wholeLabel)/mo · \(vaultNote). \(next)"
+        let tooltip = "Recurring · \(wholeLabel)/mo · \(vaultNote). \(next)"
 
         let sig = IconSignature(
             label: wholeLabel,

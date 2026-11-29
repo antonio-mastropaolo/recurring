@@ -1072,3 +1072,18 @@ def test_reimburse_security_sanitizer_and_ssrf():
 
 
 
+
+
+def test_app_names_and_ids_carry_no_version():
+    import plistlib
+    import re
+
+    root = CLI.parents[1]
+    project = (root / "project.yml").read_text()
+    info = plistlib.loads((root / "RecurringApp" / "Info.plist").read_bytes())
+    names = [info["CFBundleName"], info["CFBundleDisplayName"]]
+    names += re.findall(r"PRODUCT_NAME:\s*(.+)", project)
+    ids = re.findall(r"PRODUCT_BUNDLE_IDENTIFIER:\s*(\S+)", project)
+    assert names and ids
+    assert not [n for n in names if re.search(r"(^|[ ._-])[vV][0-9]+$", n.strip())]
+    assert not [i for i in ids if re.search(r"\.[vV][0-9]+$", i)]

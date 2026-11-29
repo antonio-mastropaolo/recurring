@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Native Sentinel-grade encrypted API key Vault surface inside Recurring v3.
+/// Native Sentinel-grade encrypted API key Vault surface inside Recurring.
 /// Enforces canonical Helix ecosystem key vocabulary: `Admin key` and `Org key`.
 struct VaultView: View {
     @EnvironmentObject var store: Store

@@ -2,7 +2,7 @@ import AppKit
 import CoreText
 import SwiftUI
 
-/// Sentinel "Observatory" design system for Recurring v3.
+/// Sentinel "Observatory" design system for Recurring.
 /// Single source of truth across MenuBarView, DashboardView, InsightViews, VaultView, and SyncCenterView:
 ///   - Machined graphite surfaces (#0A0B0D canvas, #141619 card, #191C20 elevated, #21252B well, #2C3138 1px border)
 ///   - Signal-amber (#FFB020) primary accent, mint (#3DD4A7) live/healthy/savings, coral (#FF5C6C) critical/leaked
